@@ -57,4 +57,22 @@ public class Board {
     getField(pos).setPiece(null);
   }
 
+  public String serialize() {
+    StringBuilder sb = new StringBuilder();
+    for (int row = 0; row < SIZE; row++) {
+      if (row > 0) {
+        sb.append('/');
+      }
+      for (int col = 0; col < SIZE; col++) {
+        Piece piece = fields[row][col].getPiece();
+        if (piece == null) {
+          sb.append('.');
+        } else {
+          sb.append(piece.getColor() == Color.WHITE ? 'w' : 'b');
+        }
+      }
+    }
+    return sb.toString();
+  }
+
 }
