@@ -28,6 +28,7 @@ public class Server {
       while (!serverSocket.isClosed()) {
         ClientHandler white = new ClientHandler(serverSocket.accept(), Color.WHITE);
         white.sendMessage("WELCOME WHITE");
+        white.sendMessage("INFO Waiting for opponent...");
 
         ClientHandler black = new ClientHandler(serverSocket.accept(), Color.BLACK);
         black.sendMessage("WELCOME BLACK");
