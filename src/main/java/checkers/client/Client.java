@@ -46,15 +46,48 @@ public class Client {
    */
   public void start() {
     try {
-      String serverMessage = in.readLine();
-      if (serverMessage != null) {
-        ui.showMessage(serverMessage);
+      String line;
+      while ((line = in.readLine()) != null) {
+        if (!handleServerMessage(line)) {
+          break;
+        }
       }
-      out.println("READY");
     } catch (IOException e) {
-      ui.showMessage("Connection error: " + e.getMessage());
+      ui.showMessage("Connection lost: " + e.getMessage());
     } finally {
       close();
+    }
+  }
+
+  private boolean handleServerMessage(String message) {
+    if (message.startsWith("WELCOME ")) {
+      ui.showMessage("Connected! You are playing as: " + message.substring(8));
+    } else if (message.startsWith("INFO ")) {
+      ui.showMessage(message.substring(5));
+    } else if (message.startsWith("BOARD ")) {
+      ui.showBoard(message.substring(6));
+    } else if ("YOUR_TURN".equals(message)) {
+      promptAndSendMove();
+    } else if ("OPPONENT_TURN".equals(message)) {
+      ui.showMessage("Opponent's turn. Please wait...");
+    } else if (message.startsWith("ERROR ")) {
+      ui.showMessage("Error: " + message.substring(6));
+      promptAndSendMove();
+    } else if (message.startsWith("GAME_OVER ")) {
+      ui.showMessage("Game over! Result: " + message.substring(10));
+      return false;
+    } else {
+      ui.showMessage(message);
+    }
+    return true;
+  }
+
+  private void promptAndSendMove() {
+    String move = ui.readMove();
+    if ("QUIT".equals(move)) {
+      out.println("QUIT");
+    } else {
+      out.println("MOVE " + move);
     }
   }
 
