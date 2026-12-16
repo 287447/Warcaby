@@ -1,115 +1,156 @@
-<diagram program="umletino" version="15.1"><zoom_level>3</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>555</x><y>453</y><w>63</w><h>57</h></coordinates><panel_attributes>Position
+<diagram program="umletino" version="15.1"><zoom_level>2</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>302</x><y>516</y><w>42</w><h>38</h></coordinates><panel_attributes>Position
 --
 -row: int
 -column: int
 --
-isBlackField(): bool
-
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>663</x><y>414</y><w>63</w><h>57</h></coordinates><panel_attributes>Piece
++Position(row: int, col: int)
++isDark(): bool
++getRow(): int
++getCol(): int</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>384</x><y>506</y><w>42</w><h>38</h></coordinates><panel_attributes>Piece
 --
 -color: Color
 --
-
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>552</x><y>357</y><w>63</w><h>57</h></coordinates><panel_attributes>Field
++Piece(color: Color)
++getColor(): Color
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>322</x><y>468</y><w>42</w><h>38</h></coordinates><panel_attributes>Field
 --
 -position: Position
 -piece: Piece
 --
--isEmpty(): bool
++Field(position: Position)
++isEmpty(): bool
 -getPiece(): Piece
--setPiece(): void
+-setPiece(piece: Piece): void
 -getPosition(): Position
 --
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>552</x><y>252</y><w>63</w><h>57</h></coordinates><panel_attributes>Board
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>320</x><y>388</y><w>42</w><h>38</h></coordinates><panel_attributes>Board
 --
--fields: Field[8][8]
++SIZE: int = 8
+-BLACK_ROWS_START: int = 5
+-WHITE_ROWS_END: int = 3
+-fields: Field[][]
 --
++Board()
++setupInitial(): void
++getField(pos: Position): Field
++getPiece(pos: Position): Piece
++movePiece(from: Position, to: Position): void
++removePiece(pos: Position): void
++serialize(): String
 
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>660</x><y>309</y><w>63</w><h>57</h></coordinates><panel_attributes>Move
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>200</x><y>504</y><w>42</w><h>38</h></coordinates><panel_attributes>Move
 --
 -from: Position
 -to: Position
--color: Color
+-playerColor: Color
 --
--getFrom(): Position
--getTo(): Position
--getColor(): Color
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>756</x><y>447</y><w>63</w><h>57</h></coordinates><panel_attributes>Color
---
--White
--Black
---
++Move(from: POsition, to: Position, playerColor: Color):
++getFrom(): Position
++getTo(): Position
++getPlayerColor(): Color
 
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>328</x><y>572</y><w>52</w><h>38</h></coordinates><panel_attributes>Color
+&lt;&lt;enumeration&gt;&gt;
 --
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>372</x><y>204</y><w>63</w><h>57</h></coordinates><panel_attributes>GameEngine
---
--board: Board
--turn: Color
---
--getBoard(): Board
--getTurn(): Color
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>462</x><y>330</y><w>63</w><h>57</h></coordinates><panel_attributes>MoveResult
+White,
+Black
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>250</x><y>442</y><w>42</w><h>38</h></coordinates><panel_attributes>MoveResult
 --
 -valid: bool
--errormsg: string
+-capturedPosition: Position
+-msg: string
 --
++ MoveResult(valid: boolean, capturedPosition: Position, message: String)
++getCapturedPosition(): Position
 -isValid(): bool
--getErrorMsg(): string
+-getMessage(): string
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>236</x><y>558</y><w>42</w><h>38</h></coordinates><panel_attributes>MoveParser
 --
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>906</x><y>522</y><w>63</w><h>57</h></coordinates><panel_attributes>CreateBoard
+-MoveParser()
++parse(rawMove: String, playerColor: Color): Move
+-parsePosition(fieldText: String): Position</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>192</x><y>426</y><w>42</w><h>38</h></coordinates><panel_attributes>MoveValidator
 --
--createBoard(): Board
---
++validate(board: Board, move: Move): MoveResult
+-validateCapture(board: Board, from: Position, rowDiff: int, colDiff: int, playerColor: Color): MoveResult
+-isInsideBoard(pos: Position): bool
 
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>597</x><y>534</y><w>63</w><h>57</h></coordinates><panel_attributes>Server
---
--port: int
---
--start(): void
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>198</x><y>252</y><w>63</w><h>57</h></coordinates><panel_attributes>GameSession
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>104</x><y>514</y><w>42</w><h>38</h></coordinates><panel_attributes>GameSession
 --
 -engine: GameEngine
 -whitePlayer: ClientHandler
 -blackPlayer: ClientHandler
 --
 -run(): void
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>354</x><y>372</y><w>63</w><h>57</h></coordinates><panel_attributes>ClientHandler
++GameSession(whitePlayer: ClientHandler, blackPlayer: ClientHandler)
+-playTurn(current: ClientHandler, other: ClientHandler): bool
+-readClientLine(player: ClientHandler): String
+- processMoveCommand(rawMove: String, current: ClientHandler): bool
+-broadcast(message: String): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>208</x><y>606</y><w>42</w><h>38</h></coordinates><panel_attributes>ClientHandler
 --
 -socket: Socket
 -color: Color
--in:
--out:
+-in: BufferreadReader
+-out: PrintWriter
 --
--
--close(): void
++ClientHandler(socket: Socket, color: Color)
++sendMessage(message: String): void
++getColor(): Color
++close(): void
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>562</x><y>504</y><w>42</w><h>38</h></coordinates><panel_attributes>UserInterface
 --
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>972</x><y>273</y><w>63</w><h>57</h></coordinates><panel_attributes>UserInterface
---
--showBoard(): void
--readMove(): string
---
-
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>852</x><y>276</y><w>63</w><h>57</h></coordinates><panel_attributes>UI
++showBoard(boardState: String): void
++showMessage(message: String): void
++readMove(): string
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>474</x><y>486</y><w>42</w><h>38</h></coordinates><panel_attributes>UI
 --
 -scanner: Scanner
 --
--displayBoard(): void
--readMove(): string
---
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>891</x><y>189</y><w>63</w><h>57</h></coordinates><panel_attributes>Client
++UI()
++showBoard(): void
++readMove(): string
++showMessage(message: String): void
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>534</x><y>412</y><w>42</w><h>38</h></coordinates><panel_attributes>Client
 --
 -socket: Socket
 -ui: UserInterface
+-in: BufferedReader
+-out: PrintWriter
 --
--connect(host, port): void
--start(): void
++Client(ui: UserInterface)
++connect(host, port): void
++start(): void
+-handleServerMessage(message: String): bool
+-promptAndSendMove(): void
++close(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>338</x><y>424</y><w>8</w><h>48</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>20;220;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>362</x><y>472</y><w>44</w><h>38</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>200;170;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>236</x><y>356</y><w>108</w><h>36</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>520;160;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>210</x><y>374</y><w>22</w><h>56</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;260;90;10</additional_attributes></element><element><id>Relation</id><coordinates><x>144</x><y>348</y><w>56</w><h>170</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>260;10;10;830</additional_attributes></element><element><id>Relation</id><coordinates><x>144</x><y>550</y><w>68</w><h>90</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>320;430;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>572</x><y>448</y><w>16</w><h>60</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>60;280;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>4</x><y>562</y><w>42</w><h>38</h></coordinates><panel_attributes>Server
 --
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>579</x><y>306</y><w>9</w><h>57</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;170;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>579</x><y>411</y><w>9</w><h>48</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;140;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>612</x><y>363</y><w>84</w><h>57</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>260;170;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>723</x><y>420</y><w>69</w><h>33</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>210;90;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>591</x><y>363</y><w>102</w><h>96</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;300;320;10</additional_attributes></element><element><id>Relation</id><coordinates><x>693</x><y>363</y><w>111</w><h>90</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>350;280;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>432</x><y>249</y><w>156</w><h>15</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>500;10;10;30</additional_attributes></element><element><id>Relation</id><coordinates><x>420</x><y>258</y><w>396</w><h>195</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>1300;630;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>258</x><y>243</y><w>120</w><h>72</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>380;10;10;220</additional_attributes></element><element><id>Relation</id><coordinates><x>258</x><y>306</y><w>102</w><h>117</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>320;370;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>948</x><y>243</y><w>63</w><h>36</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>190;100;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>912</x><y>300</y><w>66</w><h>9</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>200;10;10;10</additional_attributes></element></diagram>
+-port: int
+--
++Server(port: int)
++start(): void
++main(args: String[]): void
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>196</x><y>336</y><w>42</w><h>38</h></coordinates><panel_attributes>GameEngine
+--
+-board: Board
+-validator: MoveValidator
+-turn: Color
+--
++GameEngine()
++validateAndApply(move:Move): MoveResult
++getBoard(): Board
++getTurn(): Color
++IsGameOver(): bool
++getWinner(): Color</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>514</x><y>502</y><w>52</w><h>28</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>240;120;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>350</x><y>542</y><w>54</w><h>34</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;150;250;10</additional_attributes></element><element><id>Relation</id><coordinates><x>364</x><y>474</y><w>44</w><h>38</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>200;170;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>326</x><y>504</y><w>22</w><h>16</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;60;90;10</additional_attributes></element><element><id>Relation</id><coordinates><x>266</x><y>478</y><w>50</w><h>42</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>230;190;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>236</x><y>540</y><w>116</w><h>36</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>560;160;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>240</x><y>512</y><w>66</w><h>30</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>310;130;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>248</x><y>598</y><w>84</w><h>22</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>400;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>24</x><y>598</y><w>188</w><h>48</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>920;220;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>44</x><y>544</y><w>64</w><h>44</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>300;10;10;200</additional_attributes></element><element><id>Relation</id><coordinates><x>144</x><y>548</y><w>96</w><h>24</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>460;100;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>144</x><y>516</y><w>60</w><h>24</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>280;10;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>144</x><y>472</y><w>110</w><h>56</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>530;10;10;260</additional_attributes></element><element><id>Relation</id><coordinates><x>232</x><y>416</y><w>92</w><h>28</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>440;10;10;120</additional_attributes></element><element><id>Relation</id><coordinates><x>208</x><y>462</y><w>18</w><h>46</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>70;210;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>228</x><y>462</y><w>26</w><h>12</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>110;40;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>204</x><y>540</y><w>36</w><h>22</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>10;10;160;90</additional_attributes></element><element><id>Relation</id><coordinates><x>276</x><y>552</y><w>70</w><h>46</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>330;10;10;210</additional_attributes></element><element><id>Relation</id><coordinates><x>276</x><y>592</y><w>56</w><h>8</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>260;20;10;20</additional_attributes></element></diagram>
